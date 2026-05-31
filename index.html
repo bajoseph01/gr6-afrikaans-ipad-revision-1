@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Graad 6 Afrikaans: Vraestel 1 Revision Trainer</title>
+<style>
+:root {
+  --ink:#14213d; --muted:#64748b; --bg:#f7f9fc; --card:#fff; --line:#d7e1ee;
+  --blue:#2563eb; --blue2:#dbeafe; --green:#15803d; --green2:#dcfce7;
+  --orange:#c2410c; --orange2:#ffedd5; --purple:#7c3aed; --purple2:#ede9fe;
+  --red:#b91c1c; --red2:#fee2e2; --shadow:0 12px 30px rgba(15,23,42,.10);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:"Century Gothic","Aptos","Segoe UI",Arial,sans-serif; color:var(--ink);
+  background:radial-gradient(circle at top left,#e0f2fe 0,transparent 30%),
+             radial-gradient(circle at top right,#ede9fe 0,transparent 28%), var(--bg);
+  min-height:100vh;
+}
+.app{max-width:1180px;margin:0 auto;padding:20px 14px 40px}
+.hero{background:linear-gradient(135deg,#fff 0%,#eff6ff 60%,#f5f3ff 100%);border:1px solid var(--line);border-radius:32px;padding:22px;box-shadow:var(--shadow)}
+.eyebrow{font-weight:900;color:var(--blue);letter-spacing:.05em;text-transform:uppercase;font-size:.78rem}
+h1{margin:.25rem 0;font-size:clamp(1.7rem,3vw,3rem);line-height:1.05}
+.sub{color:var(--muted);font-size:1.03rem;line-height:1.5;max-width:880px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button,.pill{border:0;border-radius:999px;padding:12px 16px;font-weight:800;font-size:1rem;font-family:inherit;cursor:pointer;touch-action:manipulation}
+.primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.25)}
+.secondary{background:#eef2ff;color:#1e1b4b;border:1px solid #c7d2fe}
+.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.good{background:var(--green2);color:var(--green);border:1px solid #86efac}
+.warn{background:var(--orange2);color:var(--orange);border:1px solid #fdba74}
+.bad{background:var(--red2);color:var(--red);border:1px solid #fecaca}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:310px 1fr;gap:16px;margin-top:16px;align-items:start}
+aside,.card,.source-card,.result-card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+aside{padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.scorebox{display:grid;gap:8px;padding:12px;border-radius:18px;background:#f8fafc;border:1px solid var(--line);margin-bottom:12px}
+.scorebig{font-size:2rem;font-weight:900;letter-spacing:-.03em}
+.progress-wrap{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:0%;transition:width .25s ease}
+.section-list{display:grid;gap:8px;margin-top:10px}
+.section-btn{width:100%;text-align:left;border-radius:16px;background:#fff;border:1px solid var(--line);padding:11px 12px;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+.section-btn.active{background:var(--blue2);border-color:#93c5fd;color:#1d4ed8}
+.section-btn small{color:var(--muted);font-weight:800}
+.card{padding:18px;min-height:480px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--purple2);color:#5b21b6;border-radius:999px;padding:7px 11px;font-weight:900}
+.mark{background:#f1f5f9;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-weight:900;white-space:nowrap}
+
+.translate-btn{
+  position:relative; overflow:hidden; background:#fff1f8; color:#9d174d;
+  border:1px solid #f9a8d4; font-size:.82rem; padding:7px 11px; border-radius:999px;
+  box-shadow:0 0 0 2px rgba(244,114,182,.12),0 6px 14px rgba(219,39,119,.10);
+  isolation:isolate;
+}
+.translate-btn::before{
+  content:""; position:absolute; inset:-2px; border-radius:999px; padding:2px;
+  background:linear-gradient(120deg,#f9a8d4,#fff7fb,#f472b6,#f9a8d4);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  animation:shimmerBorder 2.2s linear infinite; pointer-events:none; z-index:-1;
+}
+.translate-btn.active{background:#fce7f3;color:#831843;border-color:#ec4899}
+.translate-btn.mini{font-size:.76rem;padding:6px 9px;white-space:nowrap}
+.translate-count{font-weight:900;background:#fff;border:1px solid #fbcfe8;color:#9d174d;border-radius:999px;padding:1px 6px;margin-left:5px}
+@keyframes shimmerBorder{0%{background-position:0 0}100%{background-position:220px 0}}
+.instruction-help-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.instruction-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.translate-note{margin:8px 0 10px;padding:8px 10px;border-radius:14px;background:#fff1f8;border:1px dashed #f9a8d4;color:#9d174d;font-size:.88rem;font-weight:700}
+.source-note{font-size:.84rem;color:var(--muted);margin:-2px 0 8px;font-weight:700}
+.qref{font-size:1rem;color:var(--muted);font-weight:900}
+.prompt{font-size:1.35rem;line-height:1.35;font-weight:900;margin:8px 0 16px}
+.source-card{padding:14px;margin-bottom:14px;background:#fbfdff}
+.source-toggle{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.source-body{font-size:1rem;line-height:1.55;color:#1e293b;max-height:320px;overflow:auto;padding:10px;border-radius:16px;background:#fff;border:1px solid #edf2f7}
+.source-body.hidden{display:none}
+.poster{border:2px solid #1e293b;border-radius:18px;padding:14px;background:#fffdf5;text-align:center}
+.poster h3{margin:.2rem 0;font-size:1.7rem;letter-spacing:.05em}
+.poster-tag{font-weight:900;color:#1d4ed8}
+.poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left;margin:12px 0}
+.poster-grid div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px}
+.graph-card{padding:12px;border:1px solid #cbd5e1;border-radius:18px;background:#fff;text-align:center}
+.graph-card h3{margin:0 0 4px}
+.graph-card p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+.bars{display:grid;gap:9px;text-align:left}
+.bar-row{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:8px;font-weight:800}
+.bar-bg{height:30px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#60a5fa,#2563eb);border-radius:999px;display:flex;align-items:center;justify-content:flex-end;color:#fff;padding-right:10px;min-width:38px}
+textarea,input[type=text]{width:100%;border:2px solid #dbe4f0;border-radius:18px;padding:14px 16px;font:inherit;font-size:1.05rem;background:#fff;color:var(--ink);outline:none}
+textarea{min-height:126px;resize:vertical}
+textarea:focus,input[type=text]:focus{border-color:#93c5fd;box-shadow:0 0 0 4px #dbeafe}
+.choices{display:grid;gap:10px;margin:12px 0}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border-radius:18px;border:2px solid #e2e8f0;background:#fff;padding:14px;color:var(--ink)}
+.choice.selected{border-color:var(--blue);background:#eff6ff}
+.choice.correct{border-color:#22c55e;background:#f0fdf4}
+.choice.wrong{border-color:#ef4444;background:#fef2f2}
+.feedback,.hint,.memo{margin-top:12px;padding:13px 14px;border-radius:18px;line-height:1.45}
+.feedback{background:#f8fafc;border:1px solid var(--line)}
+.feedback.ok{background:var(--green2);border-color:#86efac;color:#14532d}
+.feedback.no{background:var(--red2);border-color:#fecaca;color:#7f1d1d}
+.hint{background:var(--orange2);border:1px solid #fed7aa;color:#7c2d12;display:none}
+.memo{background:#f0fdf4;border:1px solid #86efac;color:#14532d;display:none}
+.self-mark{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.done-list{display:grid;gap:7px;margin-top:10px;font-size:.92rem}
+.dot{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:#e2e8f0;font-weight:900;font-size:.8rem}
+.dot.done{background:var(--green2);color:var(--green)}
+.result-card{display:none;padding:18px;margin-top:16px}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.result-tile{padding:14px;border-radius:18px;background:#f8fafc;border:1px solid var(--line)}
+.result-tile b{font-size:1.4rem}
+.small-note{font-size:.9rem;color:var(--muted);line-height:1.45}
+.lock-note{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;font-weight:700}
+.footer-note{margin-top:18px;color:var(--muted);font-size:.88rem;text-align:center}
+@media (max-width:850px){
+  .grid{grid-template-columns:1fr}
+  aside{position:relative;top:0;max-height:none}
+  .card{min-height:auto}
+  .poster-grid{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:90px 1fr}
+}
+@media print{
+  body{background:#fff} aside,.actions,.nav,.hint,.memo,.feedback{display:none!important}
+  .grid{display:block} .card,.source-card{box-shadow:none;border:1px solid #999}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="eyebrow">iPad self-marking revision</div>
+    <h1>Graad 6 Afrikaans: Vraestel 1 Revision Trainer</h1>
+    <p class="sub" id="heroSub">Werk rustig deur die vrae. Party antwoorde word dadelik gemerk. Vir langer antwoorde vergelyk jy met die memo en merk jouself eerlik. Hierdie is <strong>nie</strong> ’n formele eksamenpapier nie; dit is oefening om jou brein aktief te laat herroep.</p>
+    <div class="instruction-help-row">
+      <button class="translate-btn mini" id="heroHelpBtn" onclick="activateEnglishHelp()">EN hulp</button>
+      <span class="small-note" id="heroHelpNote">Klik vir 10 sekondes se Engelse hulp.</span>
+    </div>
+    <div class="actions">
+      <button class="primary" id="startBtn">Begin / Hervat</button>
+      <button class="secondary" id="resultBtn">Wys uitslag</button>
+      <button class="ghost" id="resetBtn">Begin oor</button>
+      <span class="pill">Totaal: <strong>80</strong> punte</span>
+      <span class="pill">Werk vanlyn</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <aside>
+      <div class="scorebox">
+        <div class="small-note">Jou telling</div>
+        <div class="scorebig"><span id="scoreNow">0</span>/80</div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="small-note"><span id="answeredNow">0</span> van <span id="cardCount">0</span> kaarte klaar</div>
+      </div>
+      <div><strong>Afdelings</strong></div>
+      <div class="section-list" id="sectionList"></div>
+      <div class="lock-note instruction-card">
+        <div class="instruction-card-top">
+          <span id="lockNoteText">Merk oop vrae eerlik. Die doel is nie om “volpunte” te kies nie; die doel is om te sien wat jy nog moet leer.</span>
+          <button class="translate-btn mini" id="lockHelpBtn" onclick="activateEnglishHelp()">EN hulp</button>
+        </div>
+      </div>
+      <div class="done-list" id="miniList"></div>
+    </aside>
+
+    <main>
+      <section class="card" id="card"></section>
+      <section class="result-card" id="results"></section>
+    </main>
+  </div>
+  <p class="footer-note">Gemaak vir hersiening op iPad. Geen internet nodig nie. Jou telling word net op hierdie toestel gestoor.</p>
+</div>
+
+<script>
+const DATA = {"sources":{"lees":"\n<p><strong>Die musiekaand vir nuwe boeke</strong></p>\n<p><strong>1.</strong> Op Maandag het Graad 6 besluit om ’n skoolmusiekaand te hou. Hulle wou geld vir nuwe biblioteekboeke insamel <em>(collect)</em>. Die rakke in die biblioteek was netjies, maar baie boeke was oud en geskeur. Juffrou Daniels het gesê: “Wanneer ons lees, word ons wêreld groter.”</p>\n<p><strong>2.</strong> Die leerders het kaartjies verkoop en kleurvolle plakkate gemaak. Ayaan het tromme gespeel, Keira het in die koor gesing en Sipho het die program op die rekenaar getik. Party leerders was senuweeagtig <em>(nervous)</em>, maar hulle het elke middag in die saal geoefen.</p>\n<p><strong>3.</strong> Op die aand van die konsert het die saal vinnig vol geword. Net voor die laaste lied het die ligte vir ’n kort rukkie afgegaan. Die koor het stil aangehou sing, en die gehoor het begin klap. Toe die ligte weer aangaan, het almal hard gejuig.</p>\n<p><strong>4.</strong> Ná die konsert het die klas R2 450 getel. Hulle kon storieboeke, feiteboeke en gedigtebundels vir die biblioteek koop. Ayaan het gesê dat hy nie net oor musiek geleer het nie, maar ook oor spanwerk en deursettingsvermoë <em>(perseverance)</em>.</p>\n","visueel":"\n<div class=\"poster\">\n  <h3>MERRIFIELD MUSIEKAAND</h3>\n  <p class=\"poster-tag\">Sing saam sodat ons nuwe biblioteekboeke kan koop!</p>\n  <div class=\"poster-grid\">\n    <div><strong>Wanneer:</strong><br>Vrydag, 12 Junie 2026</div>\n    <div><strong>Tyd:</strong><br>18:00 – 20:30</div>\n    <div><strong>Waar:</strong><br>Merrifield Skoolsaal</div>\n    <div><strong>Toegang:</strong><br>Leerders R15 • Volwassenes R25</div>\n  </div>\n  <p><strong>Program:</strong> Koor | Klavier | Tromme | Gedigte | Boekestalletjie</p>\n  <p><strong>Bring asseblief:</strong> ’n netjiese tweedehandse boek of kontantdonasie</p>\n  <p><strong>Kontak:</strong> Juffrou Daniels by biblioteek@merrifield.co.za</p>\n  <p><strong>Doel:</strong> Elke rand help om storieboeke en feiteboeke vir die biblioteek te koop.</p>\n</div>\n","grafiek":"\n<div class=\"graph-card\">\n  <h3>Graad 6 se gunsteling boeksoorte</h3>\n  <p>Aantal leerders wat elke boeksoort kies</p>\n  <div class=\"bars\" aria-label=\"Staafgrafiek van boeksoorte\">\n    <div class=\"bar-row\"><span>Avontuur</span><div class=\"bar-bg\"><div class=\"bar-fill\" style=\"width:80%\"><b>8</b></div></div></div>\n    <div class=\"bar-row\"><span>Humor</span><div class=\"bar-bg\"><div class=\"bar-fill\" style=\"width:70%\"><b>7</b></div></div></div>\n    <div class=\"bar-row\"><span>Fantasie</span><div class=\"bar-bg\"><div class=\"bar-fill\" style=\"width:60%\"><b>6</b></div></div></div>\n    <div class=\"bar-row\"><span>Misterie</span><div class=\"bar-bg\"><div class=\"bar-fill\" style=\"width:50%\"><b>5</b></div></div></div>\n    <div class=\"bar-row\"><span>Feiteboeke</span><div class=\"bar-bg\"><div class=\"bar-fill\" style=\"width:40%\"><b>4</b></div></div></div>\n    <div class=\"bar-row\"><span>Gedigte</span><div class=\"bar-bg\"><div class=\"bar-fill\" style=\"width:30%\"><b>3</b></div></div></div>\n  </div>\n</div>\n"},"cards":[{"section":"Leesbegrip","ref":"1.1","marks":1,"prompt":"Waarvoor het Graad 6 geld ingesamel?","type":"text","source":"lees","memo":"Vir nuwe biblioteekboeke.","choices":[],"answers":["nuwe biblioteekboeke","biblioteekboeke","vir nuwe biblioteekboeke"],"hint":"Kyk in paragraaf 1.","auto_feedback":"","maxSelf":1,"prompt_en":"What did Grade 6 collect money for?","hint_en":"Look in paragraph 1."},{"section":"Leesbegrip","ref":"1.2","marks":1,"prompt":"Wie het gesê dat lees ons wêreld groter maak?","type":"text","source":"lees","memo":"Juffrou Daniels.","choices":[],"answers":["juffrou daniels","daniels"],"hint":"Kyk na die aanhaling in paragraaf 1.","auto_feedback":"","maxSelf":1,"prompt_en":"Who said that reading makes our world bigger?","hint_en":"Look at the quotation in paragraph 1."},{"section":"Leesbegrip","ref":"1.3","marks":2,"prompt":"Noem TWEE dinge wat die leerders gedoen het om vir die musiekaand voor te berei.","type":"self","source":"lees","memo":"Enige twee: kaartjies verkoop; plakkate gemaak; tromme gespeel/geoefen; in die koor gesing; program getik; elke middag geoefen.","choices":[],"answers":[],"hint":"Soek aksies in paragraaf 2.","auto_feedback":"","maxSelf":2,"prompt_en":"Name TWO things the learners did to prepare for the music evening.","hint_en":"Look for actions in paragraph 2."},{"section":"Leesbegrip","ref":"1.4","marks":1,"prompt":"Die woord “insamel” beteken om ...","type":"choice","source":"lees","memo":"B. iets bymekaar te maak.","choices":[{"label":"A. iets weg te gooi.","correct":false},{"label":"B. iets bymekaar te maak.","correct":true},{"label":"C. iets stil te hou.","correct":false},{"label":"D. iets te verloor.","correct":false}],"answers":[],"hint":"Dink aan geld wat vir ’n doel bymekaargemaak word.","auto_feedback":"","maxSelf":1,"prompt_en":"The word “insamel” means to ...","hint_en":"Think about money being gathered for a purpose."},{"section":"Leesbegrip","ref":"1.5","marks":2,"prompt":"WAAR of ONWAAR? Haal EEN SIN uit die teks aan: Die musiekaand was om nuwe sporttoerusting te koop.","type":"self","source":"lees","memo":"ONWAAR. Hulle wou geld vir nuwe biblioteekboeke insamel. / Hulle kon storieboeke, feiteboeke en gedigtebundels koop.","choices":[],"answers":[],"hint":"Eers besluit of die stelling korrek is; dan haal bewys aan.","auto_feedback":"","maxSelf":2,"prompt_en":"TRUE or FALSE? Quote ONE SENTENCE from the text: The music evening was to buy new sports equipment.","hint_en":"First decide whether the statement is correct; then quote proof."},{"section":"Leesbegrip","ref":"1.6","marks":1,"prompt":"Watter woord in paragraaf 2 beteken dieselfde as bang of bekommerd voor ’n optrede?","type":"text","source":"lees","memo":"senuweeagtig.","choices":[],"answers":["senuweeagtig","senuweeagtige"],"hint":"Dit is die woord met die Engelse gloss “nervous”.","auto_feedback":"","maxSelf":1,"prompt_en":"Which word in paragraph 2 means the same as scared or worried before a performance?","hint_en":"It is the word with the English gloss “nervous”."},{"section":"Leesbegrip","ref":"1.7","marks":2,"prompt":"Hoekom dink jy het die koor aangehou sing toe die ligte afgegaan het?","type":"self","source":"lees","memo":"Hulle wou kalm bly / die gehoor vermaak / wys dat hulle goed geoefen het. Aanvaar enige geldige rede.","choices":[],"answers":[],"hint":"Dink aan wat goeie kunstenaars doen as iets verkeerd loop.","auto_feedback":"","maxSelf":2,"prompt_en":"Why do you think the choir carried on singing when the lights went off?","hint_en":"Think about what good performers do when something goes wrong."},{"section":"Leesbegrip","ref":"1.8","marks":2,"prompt":"Wat leer hierdie teks vir ons oor spanwerk? Antwoord in jou eie woorde.","type":"self","source":"lees","memo":"Wanneer almal saamwerk, kan hulle ’n probleem oplos en ’n doel bereik, soos geld vir boeke insamel.","choices":[],"answers":[],"hint":"Noem saamwerk + ’n doel bereik.","auto_feedback":"","maxSelf":2,"prompt_en":"What does this text teach us about teamwork? Answer in your own words.","hint_en":"Mention working together + reaching a goal."},{"section":"Leesbegrip","ref":"1.9","marks":2,"prompt":"Sou jy na so ’n musiekaand toe gaan? Gee ’n rede vir jou antwoord.","type":"self","source":"lees","memo":"Eie antwoord met ’n geldige rede. Voorbeeld: Ja, want ek hou van musiek en wil die biblioteek help.","choices":[],"answers":[],"hint":"Jy mag ja of nee sê, maar jy moet ’n rede gee.","auto_feedback":"","maxSelf":2,"prompt_en":"Would you go to a music evening like this? Give a reason for your answer.","hint_en":"You may say yes or no, but you must give a reason."},{"section":"Visuele teks","ref":"2.1","marks":1,"prompt":"Wat word in hierdie advertensie geadverteer?","type":"text","source":"visueel","memo":"Merrifield Musiekaand.","choices":[],"answers":["merrifield musiekaand","musiekaand"],"hint":"Kyk na die groot opskrif.","auto_feedback":"","maxSelf":1,"prompt_en":"What is being advertised in this advert?","hint_en":"Look at the big heading."},{"section":"Visuele teks","ref":"2.2","marks":2,"prompt":"Wanneer en hoe laat vind die geleentheid plaas?","type":"self","source":"visueel","memo":"Vrydag, 12 Junie 2026, van 18:00 tot 20:30.","choices":[],"answers":[],"hint":"Jy moet die dag/datum én die tyd gee.","auto_feedback":"","maxSelf":2,"prompt_en":"When and at what time does the event take place?","hint_en":"You must give the day/date and the time."},{"section":"Visuele teks","ref":"2.3","marks":2,"prompt":"Noem TWEE items wat deel van die program is.","type":"self","source":"visueel","memo":"Enige twee: koor; klavier; tromme; gedigte; boekestalletjie.","choices":[],"answers":[],"hint":"Kyk na die Program-lyn.","auto_feedback":"","maxSelf":2,"prompt_en":"Name TWO items that are part of the programme.","hint_en":"Look at the Programme line."},{"section":"Visuele teks","ref":"2.4","marks":1,"prompt":"Hoeveel kos ’n leerderkaartjie?","type":"text","source":"visueel","memo":"R15.","choices":[],"answers":["r15","15","r 15"],"hint":"Kyk by Toegang.","auto_feedback":"","maxSelf":1,"prompt_en":"How much does a learner ticket cost?","hint_en":"Look under Entry/Toegang."},{"section":"Visuele teks","ref":"2.5","marks":2,"prompt":"WAAR of ONWAAR? Motiveer: Net volwassenes mag boeke skenk.","type":"self","source":"visueel","memo":"ONWAAR. Die advertensie sê bring ’n netjiese tweedehandse boek of kontantdonasie; dit is nie net volwassenes nie.","choices":[],"answers":[],"hint":"Kyk na “Bring asseblief”.","auto_feedback":"","maxSelf":2,"prompt_en":"TRUE or FALSE? Give a reason: Only adults may donate books.","hint_en":"Look at “Bring asseblief”."},{"section":"Visuele teks","ref":"2.6","marks":2,"prompt":"Sal die advertensie leerders aanmoedig om die biblioteek te help? Gee ’n rede.","type":"self","source":"visueel","memo":"Eie antwoord met geldige rede. Voorbeeld: Ja, want daar is musiek en hulle help om boeke te koop.","choices":[],"answers":[],"hint":"Gee jou mening + een rede.","auto_feedback":"","maxSelf":2,"prompt_en":"Do you think this advert will encourage learners to help the library? Give a reason.","hint_en":"Give your opinion + one reason."},{"section":"Grafiek","ref":"3.1","marks":1,"prompt":"Van watter boeksoort hou die meeste leerders?","type":"text","source":"grafiek","memo":"Avontuur.","choices":[],"answers":["avontuur"],"hint":"Kyk na die hoogste staaf.","auto_feedback":"","maxSelf":1,"prompt_en":"Which book type do the most learners like?","hint_en":"Look at the highest bar."},{"section":"Grafiek","ref":"3.2","marks":1,"prompt":"Van watter boeksoort hou die minste leerders?","type":"text","source":"grafiek","memo":"Gedigte.","choices":[],"answers":["gedigte"],"hint":"Kyk na die laagste staaf.","auto_feedback":"","maxSelf":1,"prompt_en":"Which book type do the fewest learners like?","hint_en":"Look at the lowest bar."},{"section":"Grafiek","ref":"3.3","marks":2,"prompt":"Hoeveel leerders hou altesaam van Humor en Fantasie? Toon jou antwoord.","type":"self","source":"grafiek","memo":"7 + 6 = 13 leerders.","choices":[],"answers":[],"hint":"Tel Humor en Fantasie bymekaar.","auto_feedback":"","maxSelf":2,"prompt_en":"How many learners like Humor and Fantasy altogether? Show your working.","hint_en":"Add Humor and Fantasy together."},{"section":"Grafiek","ref":"3.4","marks":1,"prompt":"Hoeveel meer leerders hou van Avontuur as van Gedigte?","type":"text","source":"grafiek","memo":"5 leerders.","choices":[],"answers":["5","5 leerders"],"hint":"8 minus 3.","auto_feedback":"","maxSelf":1,"prompt_en":"How many more learners like Adventure than Poems?","hint_en":"8 minus 3."},{"section":"Grafiek","ref":"3.5","marks":1,"prompt":"Hoekom dink jy hou baie leerders van avontuurboeke? Gee ’n rede.","type":"self","source":"grafiek","memo":"Eie redelike antwoord. Voorbeeld: Dit is spannend / daar gebeur interessante dinge.","choices":[],"answers":[],"hint":"Gee enige sinvolle rede.","auto_feedback":"","maxSelf":1,"prompt_en":"Why do you think many learners like adventure books? Give a reason.","hint_en":"Give any sensible reason."},{"section":"Sinstrukture","ref":"4.1.1","marks":1,"prompt":"Skryf in korrekte woordorde: (Die koor) (gister) (in die saal) (het) (hard) (geoefen)","type":"text","source":null,"memo":"Die koor het gister hard in die saal geoefen.","choices":[],"answers":["die koor het gister hard in die saal geoefen"],"hint":"Onderwerp + het + tyd + manier + plek + ge-werkwoord.","auto_feedback":"","maxSelf":1,"prompt_en":"Write in the correct word order: (Die koor) (gister) (in die saal) (het) (hard) (geoefen)","hint_en":"Subject + het + time + manner + place + ge-verb."},{"section":"Sinstrukture","ref":"4.1.2","marks":1,"prompt":"Skryf in korrekte woordorde: (Ayaan) (môre) (vir die biblioteek) (sal) (’n plakkaat) (maak)","type":"text","source":null,"memo":"Ayaan sal môre ’n plakkaat vir die biblioteek maak.","choices":[],"answers":["ayaan sal more n plakkaat vir die biblioteek maak","ayaan sal môre ’n plakkaat vir die biblioteek maak","ayaan sal môre 'n plakkaat vir die biblioteek maak"],"hint":"Onthou: sal + ... + werkwoord aan die einde.","auto_feedback":"","maxSelf":1,"prompt_en":"Write in the correct word order: (Ayaan) (môre) (vir die biblioteek) (sal) (’n plakkaat) (maak)","hint_en":"Remember: sal + ... + verb at the end."},{"section":"Sinstrukture","ref":"4.1.3","marks":1,"prompt":"Skryf in korrekte woordorde: (Die groep) (elke Maandag) (in die klas) (sing) (saggies)","type":"text","source":null,"memo":"Die groep sing elke Maandag saggies in die klas.","choices":[],"answers":["die groep sing elke maandag saggies in die klas"],"hint":"Onderwerp + werkwoord + tyd + manier + plek.","auto_feedback":"","maxSelf":1,"prompt_en":"Write in the correct word order: (Die groep) (elke Maandag) (in die klas) (sing) (saggies)","hint_en":"Subject + verb + time + manner + place."},{"section":"Sinstrukture","ref":"4.2.1","marks":1,"prompt":"Verbind met want: Keira glimlag. Sy hou van boeke.","type":"text","source":null,"memo":"Keira glimlag, want sy hou van boeke.","choices":[],"answers":["keira glimlag want sy hou van boeke"],"hint":"Met want bly die werkwoord in sin 2 gewoonlik tweede.","auto_feedback":"","maxSelf":1,"prompt_en":"Join with want: Keira glimlag. Sy hou van boeke.","hint_en":"With want, the verb in the second sentence usually stays second."},{"section":"Sinstrukture","ref":"4.2.2","marks":1,"prompt":"Verbind met omdat: Die klas oefen elke middag. Hulle wil goed sing.","type":"text","source":null,"memo":"Die klas oefen elke middag omdat hulle goed wil sing.","choices":[],"answers":["die klas oefen elke middag omdat hulle goed wil sing"],"hint":"Met omdat skuif die werkwoord na later/einde.","auto_feedback":"","maxSelf":1,"prompt_en":"Join with omdat: Die klas oefen elke middag. Hulle wil goed sing.","hint_en":"With omdat, the verb moves later/to the end."},{"section":"Sinstrukture","ref":"4.2.3","marks":1,"prompt":"Verbind met sodat: Die leerders verkoop kaartjies. Hulle wil geld insamel.","type":"text","source":null,"memo":"Die leerders verkoop kaartjies sodat hulle geld kan insamel.","choices":[],"answers":["die leerders verkoop kaartjies sodat hulle geld kan insamel"],"hint":"Dink: sodat + hulle + geld + kan insamel.","auto_feedback":"","maxSelf":1,"prompt_en":"Join with sodat: Die leerders verkoop kaartjies. Hulle wil geld insamel.","hint_en":"Think: sodat + hulle + geld + kan insamel."},{"section":"Sinstrukture","ref":"4.2.4","marks":1,"prompt":"Verbind met daarom: Die ligte gaan af. Die koor sing verder.","type":"text","source":null,"memo":"Die ligte gaan af; daarom sing die koor verder.","choices":[],"answers":["die ligte gaan af daarom sing die koor verder"],"hint":"Daarom begin die tweede deel; werkwoord kom direk daarna.","auto_feedback":"","maxSelf":1,"prompt_en":"Join with daarom: Die ligte gaan af. Die koor sing verder.","hint_en":"Daarom starts the second part; the verb comes directly after it."},{"section":"Sinstrukture","ref":"4.3.1","marks":2,"prompt":"Begin soos aangedui: Ayaan speel die tromme op die verhoog. Gister ...","type":"self","source":null,"memo":"Gister het Ayaan die tromme op die verhoog gespeel.","choices":[],"answers":[],"hint":"Gister = verlede tyd: het ... gespeel.","auto_feedback":"","maxSelf":2,"prompt_en":"Begin as shown: Ayaan speel die tromme op die verhoog. Gister ...","hint_en":"Gister = past tense: het ... gespeel."},{"section":"Sinstrukture","ref":"4.3.2","marks":2,"prompt":"Begin soos aangedui: Die leerders verkoop kaartjies by die hek. Môre ...","type":"self","source":null,"memo":"Môre sal die leerders kaartjies by die hek verkoop.","choices":[],"answers":[],"hint":"Môre = toekomende tyd: sal ... verkoop.","auto_feedback":"","maxSelf":2,"prompt_en":"Begin as shown: Die leerders verkoop kaartjies by die hek. Môre ...","hint_en":"Môre = future tense: sal ... verkoop."},{"section":"Sinstrukture","ref":"4.3.3","marks":2,"prompt":"Begin soos aangedui: Juffrou Daniels is trots op die koor. Verlede week ...","type":"self","source":null,"memo":"Verlede week was Juffrou Daniels trots op die koor.","choices":[],"answers":[],"hint":"is verander na was.","auto_feedback":"","maxSelf":2,"prompt_en":"Begin as shown: Juffrou Daniels is trots op die koor. Verlede week ...","hint_en":"is changes to was."},{"section":"Sinstrukture","ref":"4.3.4","marks":2,"prompt":"Begin soos aangedui: Die klas kan nuwe boeke koop. Volgende maand ...","type":"self","source":null,"memo":"Volgende maand sal die klas nuwe boeke kan koop.","choices":[],"answers":[],"hint":"Toekomende tyd met kan: sal ... kan koop.","auto_feedback":"","maxSelf":2,"prompt_en":"Begin as shown: Die klas kan nuwe boeke koop. Volgende maand ...","hint_en":"Future tense with kan: sal ... kan koop."},{"section":"Sinstrukture","ref":"4.4.1","marks":1,"prompt":"Skryf ’n vraagsin. Die antwoord moet wees: in die skoolsaal.","type":"text","source":null,"memo":"Waar is die musiekaand?","choices":[],"answers":["waar is die musiekaand"],"hint":"Vra oor plek.","auto_feedback":"","maxSelf":1,"prompt_en":"Write a question sentence. The answer must be: in die skoolsaal.","hint_en":"Ask about place."},{"section":"Sinstrukture","ref":"4.4.2","marks":1,"prompt":"Skryf ’n vraagsin. Die antwoord moet wees: Sipho.","type":"text","source":null,"memo":"Wie tik die program?","choices":[],"answers":["wie tik die program"],"hint":"Vra oor persoon.","auto_feedback":"","maxSelf":1,"prompt_en":"Write a question sentence. The answer must be: Sipho.","hint_en":"Ask about a person."},{"section":"Sinstrukture","ref":"4.4.3","marks":1,"prompt":"Skryf ’n vraagsin. Die antwoord moet wees: om goed voor te berei.","type":"text","source":null,"memo":"Hoekom / Waarom oefen die leerders?","choices":[],"answers":["hoekom oefen die leerders","waarom oefen die leerders"],"hint":"Vra oor rede.","auto_feedback":"","maxSelf":1,"prompt_en":"Write a question sentence. The answer must be: om goed voor te berei.","hint_en":"Ask about a reason."},{"section":"Sinstrukture","ref":"4.5","marks":2,"prompt":"Antwoord in die ontkennende vorm: Het jy al ooit op ’n verhoog gesing? Nee, ...","type":"self","source":null,"memo":"Nee, ek het nog nooit op ’n verhoog gesing nie.","choices":[],"answers":[],"hint":"Onthou: nog nooit ... nie.","auto_feedback":"","maxSelf":2,"prompt_en":"Answer in the negative form: Het jy al ooit op ’n verhoog gesing? Nee, ...","hint_en":"Remember: nog nooit ... nie."},{"section":"Woordstrukture","ref":"5.1","marks":1,"prompt":"Gee ’n sinoniem vir bly.","type":"text","source":null,"memo":"gelukkig / vrolik / tevrede.","choices":[],"answers":["gelukkig","vrolik","tevrede"],"hint":"’n Woord wat amper dieselfde beteken.","auto_feedback":"","maxSelf":1,"prompt_en":"Give a synonym for bly.","hint_en":"A word that means almost the same thing."},{"section":"Woordstrukture","ref":"5.2","marks":1,"prompt":"Skryf die afkorting vir byvoorbeeld neer.","type":"text","source":null,"memo":"bv.","choices":[],"answers":["bv","bv."],"hint":"Dit begin met b.","auto_feedback":"","maxSelf":1,"prompt_en":"Write the abbreviation for byvoorbeeld.","hint_en":"It starts with b."},{"section":"Woordstrukture","ref":"5.3","marks":1,"prompt":"Gee die antoniem vir oud.","type":"text","source":null,"memo":"nuut.","choices":[],"answers":["nuut"],"hint":"Die teenoorgestelde van oud.","auto_feedback":"","maxSelf":1,"prompt_en":"Give the antonym for oud.","hint_en":"The opposite of old."},{"section":"Woordstrukture","ref":"5.4","marks":1,"prompt":"Gee die oortreffende trap van mooi.","type":"text","source":null,"memo":"mooiste / die mooiste.","choices":[],"answers":["mooiste","die mooiste"],"hint":"mooi, mooier, ...","auto_feedback":"","maxSelf":1,"prompt_en":"Give the superlative form of mooi.","hint_en":"mooi, mooier, ..."},{"section":"Woordstrukture","ref":"5.5","marks":1,"prompt":"Gee die meervoud van boek.","type":"text","source":null,"memo":"boeke.","choices":[],"answers":["boeke"],"hint":"Een boek, baie ...","auto_feedback":"","maxSelf":1,"prompt_en":"Give the plural of boek.","hint_en":"One book, many ..."},{"section":"Woordstrukture","ref":"5.6","marks":1,"prompt":"Gee die verkleiningsvorm van lied.","type":"text","source":null,"memo":"liedjie.","choices":[],"answers":["liedjie"],"hint":"Klein lied = ...","auto_feedback":"","maxSelf":1,"prompt_en":"Give the diminutive form of lied.","hint_en":"Small song = ..."},{"section":"Woordstrukture","ref":"5.7","marks":1,"prompt":"Kies die regte versamelnaam vir sangers: koor / trop / span.","type":"choice","source":null,"memo":"koor.","choices":[{"label":"koor","correct":true},{"label":"trop","correct":false},{"label":"span","correct":false}],"answers":[],"hint":"’n Groep mense wat sing.","auto_feedback":"","maxSelf":1,"prompt_en":"Choose the correct collective noun for singers: koor / trop / span.","hint_en":"A group of people who sing."},{"section":"Woordstrukture","ref":"5.8","marks":1,"prompt":"Wat beteken die idioom “musiek in my ore”?","type":"self","source":null,"memo":"Dit is goeie nuus / ek hou van wat ek hoor.","choices":[],"answers":[],"hint":"Dit klink vir my goed.","auto_feedback":"","maxSelf":1,"prompt_en":"What does the idiom “musiek in my ore” mean?","hint_en":"It sounds good to me."},{"section":"Woordstrukture","ref":"5.9","marks":1,"prompt":"Gee die intensiewe vorm van baie stil.","type":"text","source":null,"memo":"doodstil.","choices":[],"answers":["doodstil"],"hint":"baie stil = ...","auto_feedback":"","maxSelf":1,"prompt_en":"Give the intensive form of baie stil.","hint_en":"very quiet = ..."},{"section":"Woordstrukture","ref":"5.10","marks":1,"prompt":"Skryf die verkorting in vol woorde: daar’s =","type":"text","source":null,"memo":"daar is.","choices":[],"answers":["daar is"],"hint":"Maak die verkorting langer.","auto_feedback":"","maxSelf":1,"prompt_en":"Write the contraction in full words: daar’s =","hint_en":"Make the shortened form longer."},{"section":"Woordstrukture","ref":"5.11","marks":1,"prompt":"Kies die korrekte spelling: kaartjie / kaarkie.","type":"choice","source":null,"memo":"kaartjie.","choices":[{"label":"kaartjie","correct":true},{"label":"kaarkie","correct":false}],"answers":[],"hint":"Kaart + jie.","auto_feedback":"","maxSelf":1,"prompt_en":"Choose the correct spelling: kaartjie / kaarkie.","hint_en":"Kaart + jie."},{"section":"Woordstrukture","ref":"5.12","marks":1,"prompt":"Skryf die afkorting in vol woorde: d.w.s. =","type":"text","source":null,"memo":"dit wil sê.","choices":[],"answers":["dit wil se","dit wil sê"],"hint":"Dit verduidelik iets anders.","auto_feedback":"","maxSelf":1,"prompt_en":"Write the abbreviation in full words: d.w.s. =","hint_en":"It explains something else."},{"section":"Woordstrukture","ref":"5.13","marks":1,"prompt":"Kies die korrekte vraagwoord: ____ speel klavier?","type":"choice","source":null,"memo":"Wie.","choices":[{"label":"Wie","correct":true},{"label":"Waar","correct":false},{"label":"Wanneer","correct":false}],"answers":[],"hint":"Vra oor ’n persoon.","auto_feedback":"","maxSelf":1,"prompt_en":"Choose the correct question word: ____ speel klavier?","hint_en":"Ask about a person."},{"section":"Woordstrukture","ref":"5.14","marks":1,"prompt":"Gee die afkorting vir asseblief.","type":"text","source":null,"memo":"asb.","choices":[],"answers":["asb","asb."],"hint":"Drie letters.","auto_feedback":"","maxSelf":1,"prompt_en":"Give the abbreviation for asseblief.","hint_en":"Three letters."},{"section":"Woordstrukture","ref":"5.15.1","marks":1,"prompt":"Pas die idioom: Iets uit jou kop leer.","type":"choice","source":null,"memo":"B. Iets baie goed memoriseer.","choices":[{"label":"A. Help met die werk.","correct":false},{"label":"B. Iets baie goed memoriseer.","correct":true},{"label":"C. Droom en nie mooi luister nie.","correct":false},{"label":"D. Maklik wees om te verstaan.","correct":false}],"answers":[],"hint":"Dink aan memoriseer.","auto_feedback":"","maxSelf":1,"prompt_en":"Match the idiom: Iets uit jou kop leer.","hint_en":"Think of memorising."},{"section":"Woordstrukture","ref":"5.15.2","marks":1,"prompt":"Pas die idioom: Kop in die wolke hê.","type":"choice","source":null,"memo":"C. Droom en nie mooi luister nie.","choices":[{"label":"A. Help met die werk.","correct":false},{"label":"B. Iets baie goed memoriseer.","correct":false},{"label":"C. Droom en nie mooi luister nie.","correct":true},{"label":"D. Maklik wees om te verstaan.","correct":false}],"answers":[],"hint":"Jou gedagtes is nie by die werk nie.","auto_feedback":"","maxSelf":1,"prompt_en":"Match the idiom: Kop in die wolke hê.","hint_en":"Your thoughts are not on the work."},{"section":"Woordstrukture","ref":"5.15.3","marks":1,"prompt":"Pas die idioom: ’n Oop boek wees.","type":"choice","source":null,"memo":"D. Maklik wees om te verstaan.","choices":[{"label":"A. Help met die werk.","correct":false},{"label":"B. Iets baie goed memoriseer.","correct":false},{"label":"C. Droom en nie mooi luister nie.","correct":false},{"label":"D. Maklik wees om te verstaan.","correct":true}],"answers":[],"hint":"Almal kan jou maklik verstaan/lees.","auto_feedback":"","maxSelf":1,"prompt_en":"Match the idiom: ’n Oop boek wees.","hint_en":"Everyone can easily understand/read you."},{"section":"Woordstrukture","ref":"5.15.4","marks":1,"prompt":"Pas die idioom: Hand bysit.","type":"choice","source":null,"memo":"A. Help met die werk.","choices":[{"label":"A. Help met die werk.","correct":true},{"label":"B. Iets baie goed memoriseer.","correct":false},{"label":"C. Droom en nie mooi luister nie.","correct":false},{"label":"D. Maklik wees om te verstaan.","correct":false}],"answers":[],"hint":"Jy help saam.","auto_feedback":"","maxSelf":1,"prompt_en":"Match the idiom: Hand bysit.","hint_en":"You help together."},{"section":"Woordstrukture","ref":"5.16","marks":1,"prompt":"Gee die afkorting vir bladsy.","type":"text","source":null,"memo":"bl.","choices":[],"answers":["bl","bl."],"hint":"Twee letters.","auto_feedback":"","maxSelf":1,"prompt_en":"Give the abbreviation for bladsy.","hint_en":"Two letters."},{"section":"Woordstrukture","ref":"5.17","marks":1,"prompt":"Kies die korrekte voorsetsel: Leila neem (aan / by) die musiekaand deel.","type":"choice","source":null,"memo":"aan.","choices":[{"label":"aan","correct":true},{"label":"by","correct":false}],"answers":[],"hint":"Mens neem aan iets deel.","auto_feedback":"","maxSelf":1,"prompt_en":"Choose the correct preposition: Leila neem (aan / by) die musiekaand deel.","hint_en":"In Afrikaans, one takes part aan something."},{"section":"Kommunikasie","ref":"6.1","marks":2,"prompt":"Jou maat se groep het die meeste geld vir biblioteekboeke ingesamel. Skryf ’n gepaste gelukwensing van 15–20 woorde.","type":"self","source":null,"memo":"Eie respons van 15–20 woorde. Moet ’n gelukwensing bevat en gepas wees.","choices":[],"answers":[],"hint":"Gebruik woorde soos: Baie geluk, goed gedoen, trots.","auto_feedback":"","maxSelf":2,"prompt_en":"Your friend’s group collected the most money for library books. Write a suitable congratulation of 15–20 words.","hint_en":"Use words such as: Baie geluk, goed gedoen, trots."},{"section":"Kommunikasie","ref":"6.2","marks":2,"prompt":"Jy moes by die kaartjietafel help, maar jy kan nie meer kom nie. Skryf ’n kort verskoning en gee jou rede. 15–20 woorde.","type":"self","source":null,"memo":"Eie respons van 15–20 woorde. Moet ’n verskoning en rede bevat.","choices":[],"answers":[],"hint":"Sê jammer + gee ’n rede.","auto_feedback":"","maxSelf":2,"prompt_en":"You were supposed to help at the ticket table, but you can no longer come. Write a short apology and give your reason. 15–20 words.","hint_en":"Say sorry + give a reason."},{"section":"Kommunikasie","ref":"6.3","marks":2,"prompt":"Jou onderwyser het jou gehelp om jou lied te oefen. Skryf ’n gepaste bedanking van 15–20 woorde.","type":"self","source":null,"memo":"Eie respons van 15–20 woorde. Moet dankie sê en gepas wees.","choices":[],"answers":[],"hint":"Begin met Dankie ...","auto_feedback":"","maxSelf":2,"prompt_en":"Your teacher helped you practise your song. Write a suitable thank-you message of 15–20 words.","hint_en":"Start with Dankie ..."},{"section":"Kommunikasie","ref":"6.4","marks":1,"prompt":"Kies die beste respons: Jou vriend vra: “Wil jy saam met my by die musiekaand optree?”","type":"choice","source":null,"memo":"B. Ja, dit klink lekker. Kom ons oefen vandag pouse saam.","choices":[{"label":"A. Nee. Jy sing altyd vals.","correct":false},{"label":"B. Ja, dit klink lekker. Kom ons oefen vandag pouse saam.","correct":true},{"label":"C. Ek hou van stoele.","correct":false},{"label":"D. Los my uit.","correct":false}],"answers":[],"hint":"Kies die vriendelike en sinvolle antwoord.","auto_feedback":"","maxSelf":1,"prompt_en":"Choose the best response: Your friend asks, “Wil jy saam met my by die musiekaand optree?”","hint_en":"Choose the friendly and sensible answer."},{"section":"Kommunikasie","ref":"6.5.1","marks":1,"prompt":"Kies die korrekte woord: Die musiekaand is (opwindend / opgewonde).","type":"choice","source":null,"memo":"opwindend.","choices":[{"label":"opwindend","correct":true},{"label":"opgewonde","correct":false}],"answers":[],"hint":"’n Gebeurtenis is ...","auto_feedback":"","maxSelf":1,"prompt_en":"Choose the correct word: Die musiekaand is (opwindend / opgewonde).","hint_en":"An event is ..."},{"section":"Kommunikasie","ref":"6.5.2","marks":1,"prompt":"Kies die korrekte woord: Leila is (opgewonde / opwindend) om te sing.","type":"choice","source":null,"memo":"opgewonde.","choices":[{"label":"opgewonde","correct":true},{"label":"opwindend","correct":false}],"answers":[],"hint":"’n Mens voel ...","auto_feedback":"","maxSelf":1,"prompt_en":"Choose the correct word: Leila is (opgewonde / opwindend) om te sing.","hint_en":"A person feels ..."},{"section":"Kommunikasie","ref":"6.6","marks":1,"prompt":"Skryf die sin meer beleefd: Gee vir my die mikrofoon nou!","type":"self","source":null,"memo":"Kan ek asseblief die mikrofoon kry? / Gee asseblief vir my die mikrofoon.","choices":[],"answers":[],"hint":"Gebruik asseblief of vra dit as ’n beleefde vraag.","auto_feedback":"","maxSelf":1,"prompt_en":"Rewrite the sentence more politely: Gee vir my die mikrofoon nou!","hint_en":"Use asseblief or ask it as a polite question."}],"total":80};
+const STORAGE_KEY = "mrjo-ipad-revision-1";
+let state = {
+  index: 0,
+  scores: {},
+  answers: {},
+  revealed: {},
+  section: "Alle vrae",
+  lang: "af"
+};
+
+function loadState(){
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved) state = Object.assign(state, JSON.parse(saved));
+    if(!state.lang) state.lang = "af";
+  } catch(e) { state.lang = state.lang || "af"; }
+}
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+const HELP_DURATION_MS = 10000;
+let helpTimer = null;
+let helpCountdown = null;
+let helpEndsAt = 0;
+const HERO_AF = `Werk rustig deur die vrae. Party antwoorde word dadelik gemerk. Vir langer antwoorde vergelyk jy met die memo en merk jouself eerlik. Hierdie is <strong>nie</strong> ’n formele eksamenpapier nie; dit is oefening om jou brein aktief te laat herroep.`;
+const HERO_EN = `Work calmly through the questions. Some answers are marked immediately. For longer answers, compare with the memo and mark yourself honestly. This is <strong>not</strong> a formal exam paper; it is practice to make your brain actively retrieve.`;
+const LOCK_AF = `Merk oop vrae eerlik. Die doel is nie om “volpunte” te kies nie; die doel is om te sien wat jy nog moet leer.`;
+const LOCK_EN = `Mark open questions honestly. The goal is not to choose “full marks”; the goal is to see what you still need to learn.`;
+function isEnglish(){ return state.lang === "en"; }
+function secondsRemaining(){ return isEnglish() && helpEndsAt ? Math.max(0, Math.ceil((helpEndsAt-Date.now())/1000)) : 0; }
+function ui(af,en){ return isEnglish() ? en : af; }
+function cardText(c, field){ return (isEnglish() && c[field + "_en"]) ? c[field + "_en"] : c[field]; }
+function makeHelpButton(extraClass=""){
+  return `<button class="translate-btn ${isEnglish()?"active":""} ${extraClass}" onclick="activateEnglishHelp()" title="English help appears for 10 seconds, then returns to Afrikaans.">EN hulp${isEnglish()?` <span class="translate-count">${secondsRemaining()}s</span>`:""}</button>`;
+}
+function activateEnglishHelp(){
+  state.lang = "en";
+  helpEndsAt = Date.now() + HELP_DURATION_MS;
+  saveState();
+  scheduleEnglishReturn();
+  render();
+}
+function returnToAfrikaans(){
+  state.lang = "af";
+  helpEndsAt = 0;
+  if(helpTimer) clearTimeout(helpTimer);
+  if(helpCountdown) clearInterval(helpCountdown);
+  helpTimer = null; helpCountdown = null;
+  saveState();
+  render();
+}
+function scheduleEnglishReturn(){
+  if(helpTimer) clearTimeout(helpTimer);
+  if(helpCountdown) clearInterval(helpCountdown);
+  helpTimer = setTimeout(returnToAfrikaans, HELP_DURATION_MS);
+  helpCountdown = setInterval(updateHelpCountdown, 250);
+  updateHelpCountdown();
+}
+function updateHelpCountdown(){
+  if(!isEnglish()) return;
+  const left = secondsRemaining();
+  document.querySelectorAll(".translate-count").forEach(el => el.textContent = left + "s");
+  const note = document.getElementById("heroHelpNote");
+  if(note) note.textContent = `English help turns back to Afrikaans in ${left}s. Click EN hulp again to refresh.`;
+}
+function renderStaticInstructions(){
+  const hero = document.getElementById("heroSub");
+  const lock = document.getElementById("lockNoteText");
+  if(hero) hero.innerHTML = ui(HERO_AF,HERO_EN);
+  if(lock) lock.innerHTML = ui(LOCK_AF,LOCK_EN);
+  const heroBtn = document.getElementById("heroHelpBtn");
+  const lockBtn = document.getElementById("lockHelpBtn");
+  [heroBtn,lockBtn].forEach(btn => { if(btn){ btn.className = `translate-btn mini ${isEnglish()?"active":""}`; btn.innerHTML = `EN hulp${isEnglish()?` <span class="translate-count">${secondsRemaining()}s</span>`:""}`; }});
+  const note = document.getElementById("heroHelpNote");
+  if(note) note.textContent = isEnglish() ? `English help turns back to Afrikaans in ${secondsRemaining()}s. Click EN hulp again to refresh.` : "Klik vir 10 sekondes se Engelse hulp.";
+}
+function toggleLang(){ activateEnglishHelp(); }
+
+function norm(s){
+  return (s || "").toString().toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[’‘`]/g,"'").replace(/[“”]/g,'"')
+    .replace(/[^a-z0-9\s']/g," ")
+    .replace(/\s+/g," ").trim();
+}
+function getVisibleCards(){
+  if(state.section === "Alle vrae") return DATA.cards;
+  return DATA.cards.filter(c => c.section === state.section);
+}
+function currentCard(){
+  const visible = getVisibleCards();
+  if(state.index >= visible.length) state.index = Math.max(0, visible.length - 1);
+  return visible[state.index];
+}
+function cardKey(c){ return c.ref + "|" + c.section; }
+function totalScore(){ return Object.values(state.scores).reduce((a,b)=>a+(Number(b)||0),0); }
+function answeredCount(){ return Object.keys(state.scores).length; }
+function sectionNames(){
+  const names = [...new Set(DATA.cards.map(c=>c.section))];
+  return ["Alle vrae", ...names];
+}
+function sectionTotal(name){
+  const arr = name === "Alle vrae" ? DATA.cards : DATA.cards.filter(c=>c.section===name);
+  return arr.reduce((a,c)=>a+c.marks,0);
+}
+function sectionScore(name){
+  const arr = DATA.cards.filter(c=>c.section===name);
+  return arr.reduce((a,c)=>a+(Number(state.scores[cardKey(c)])||0),0);
+}
+function sectionAnswered(name){
+  const arr = name === "Alle vrae" ? DATA.cards : DATA.cards.filter(c=>c.section===name);
+  return arr.filter(c => state.scores[cardKey(c)] !== undefined).length;
+}
+function renderSidebar(){
+  renderStaticInstructions();
+  document.getElementById("scoreNow").textContent = totalScore();
+  document.getElementById("answeredNow").textContent = answeredCount();
+  document.getElementById("cardCount").textContent = DATA.cards.length;
+  document.getElementById("progressBar").style.width = Math.round((answeredCount()/DATA.cards.length)*100) + "%";
+
+  const sectionList = document.getElementById("sectionList");
+  sectionList.innerHTML = "";
+  sectionNames().forEach(name => {
+    const btn = document.createElement("button");
+    btn.className = "section-btn" + (state.section===name ? " active" : "");
+    btn.innerHTML = `<span>${name}</span><small>${sectionAnswered(name)}/${name==="Alle vrae"?DATA.cards.length:DATA.cards.filter(c=>c.section===name).length}</small>`;
+    btn.onclick = () => { state.section=name; state.index=0; saveState(); render(); };
+    sectionList.appendChild(btn);
+  });
+
+  const mini = document.getElementById("miniList");
+  const c = currentCard();
+  mini.innerHTML = `<div><strong>Huidige kaart:</strong> ${c ? c.ref : ""}</div>`;
+}
+function render(){
+  renderSidebar();
+  document.getElementById("results").style.display = "none";
+  const c = currentCard();
+  const visible = getVisibleCards();
+  if(!c) return;
+  const key = cardKey(c);
+  const promptText = cardText(c, "prompt");
+  const hintText = cardText(c, "hint") || ui("Dink aan die vaardigheid wat getoets word.", "Think about the skill being tested.");
+  const translateButton = makeHelpButton("mini");
+  let sourceHtml = "";
+  if(c.source){
+    sourceHtml = `
+      <div class="source-card">
+        <div class="source-toggle">
+          <strong>${ui("Bron vir hierdie vraag", "Source for this question")}</strong>
+          <button class="ghost" onclick="toggleSource()">${ui("Wys / versteek bron", "Show / hide source")}</button>
+        </div>
+        ${isEnglish()?`<div class="source-note">The source stays in Afrikaans so you still practise reading it. The question instructions can switch to English.</div>`:""}
+        <div class="source-body" id="sourceBody">${DATA.sources[c.source]}</div>
+      </div>`;
+  }
+  let inputHtml = "";
+  const savedAnswer = state.answers[key] || "";
+  if(c.type === "choice"){
+    inputHtml = `<div class="choices">${c.choices.map((ch,i)=>`<button class="choice" id="choice-${i}" onclick="chooseAnswer(${i})">${ch.label}</button>`).join("")}</div>`;
+  } else if(c.type === "text"){
+    inputHtml = `<input type="text" id="answerInput" value="${escapeAttr(savedAnswer)}" placeholder="${ui("Tik jou antwoord hier...","Type your answer here...")}" oninput="saveDraft()" />`;
+  } else {
+    inputHtml = `<textarea id="answerInput" placeholder="${ui("Skryf jou antwoord hier...","Write your answer here...")}" oninput="saveDraft()">${escapeHtml(savedAnswer)}</textarea>`;
+  }
+
+  document.getElementById("card").innerHTML = `
+    <div class="card-head">
+      <div>
+        <div class="badge">${c.section}</div>
+        <div class="qref">${ui("Vraag", "Question")} ${c.ref} • ${ui("Kaart", "Card")} ${state.index+1} ${ui("van", "of")} ${visible.length}</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">${translateButton}<div class="mark">${c.marks} ${ui(c.marks>1?"punte":"punt", c.marks>1?"marks":"mark")}</div></div>
+    </div>
+    ${sourceHtml}
+    ${isEnglish()?`<div class="translate-note">English help is on for <span class="translate-count">${secondsRemaining()}s</span>. Try to answer in Afrikaans where the question tests Afrikaans.</div>`:""}
+    <div class="prompt">${promptText}</div>
+    ${inputHtml}
+    <div class="hint" id="hintBox"><strong>${ui("Wenk", "Hint")}:</strong> ${hintText}</div>
+    <div class="memo" id="memoBox"><strong>${ui("Memo", "Memo / model answer")}:</strong> ${c.memo}</div>
+    <div class="feedback" id="feedbackBox" style="display:none"></div>
+    <div class="self-mark" id="selfMarkBox">
+      ${Array.from({length:c.maxSelf+1},(_,i)=>`<button class="${i===0?'bad':(i===c.maxSelf?'good':'warn')}" onclick="setScore(${i})">${ui("Ek gee myself", "I give myself")} ${i}/${c.maxSelf}</button>`).join("")}
+    </div>
+    <div class="actions">
+      <button class="secondary" onclick="showHint()">${ui("Wys wenk", "Show hint")}</button>
+      <button class="primary" onclick="checkCurrent()">${ui("Merk / wys memo", "Mark / show memo")}</button>
+      <button class="ghost" onclick="clearCurrent()">${ui("Maak hierdie kaart skoon", "Clear this card")}</button>
+    </div>
+    <div class="nav">
+      <button class="ghost" onclick="prevCard()">← ${ui("Vorige", "Previous")}</button>
+      <button class="primary" onclick="nextCard()">${ui("Volgende", "Next")} →</button>
+    </div>
+  `;
+  if(c.type === "choice" && savedAnswer !== ""){
+    const idx = Number(savedAnswer);
+    const el = document.getElementById("choice-"+idx);
+    if(el) el.classList.add("selected");
+  }
+  if(state.revealed[key]) showMemoOnly();
+  const existingScore = state.scores[key];
+  if(existingScore !== undefined) showFeedback(`${ui("Gestoor", "Saved")}: ${existingScore}/${c.marks}`, existingScore===c.marks);
+}
+function escapeHtml(s){ return (s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m])); }
+function escapeAttr(s){ return escapeHtml(s).replace(/\n/g," "); }
+function saveDraft(){
+  const c = currentCard(); const key = cardKey(c);
+  const el = document.getElementById("answerInput");
+  if(el) { state.answers[key] = el.value; saveState(); }
+}
+function chooseAnswer(i){
+  const c = currentCard(); const key = cardKey(c);
+  state.answers[key] = String(i); saveState();
+  document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));
+  const el = document.getElementById("choice-"+i); if(el) el.classList.add("selected");
+}
+function showHint(){ document.getElementById("hintBox").style.display = "block"; }
+function toggleSource(){ document.getElementById("sourceBody").classList.toggle("hidden"); }
+function showMemoOnly(){
+  const memo = document.getElementById("memoBox");
+  const self = document.getElementById("selfMarkBox");
+  if(memo) memo.style.display = "block";
+  const c = currentCard();
+  if(c.type === "self" && self) self.style.display = "flex";
+}
+function checkCurrent(){
+  const c = currentCard(); const key = cardKey(c);
+  state.revealed[key] = true;
+  if(c.type === "choice"){
+    const idx = Number(state.answers[key]);
+    if(Number.isNaN(idx)) { showFeedback(ui("Kies eers ’n antwoord.", "Choose an answer first."), false); return; }
+    const correct = !!c.choices[idx].correct;
+    document.querySelectorAll(".choice").forEach((el,i)=>{
+      if(c.choices[i].correct) el.classList.add("correct");
+      if(i===idx && !correct) el.classList.add("wrong");
+    });
+    setScore(correct ? c.marks : 0, false);
+    showFeedback(correct ? ui("Reg! Goed gedoen.", "Correct! Well done.") : ui("Nog nie reg nie. Vergelyk met die memo.", "Not correct yet. Compare with the memo."), correct);
+  } else if(c.type === "text"){
+    const val = norm(document.getElementById("answerInput").value);
+    state.answers[key] = document.getElementById("answerInput").value;
+    const ok = c.answers.some(a => val === norm(a) || (norm(a).length>3 && val.includes(norm(a))));
+    setScore(ok ? c.marks : 0, false);
+    showFeedback(ok ? ui("Reg! Jou antwoord pas by die memo.", "Correct! Your answer matches the memo.") : ui("Vergelyk jou antwoord met die memo. Spelling of woordorde kan die verskil wees.", "Compare your answer with the memo. Spelling or word order may be the difference."), ok);
+  } else {
+    saveDraft();
+    showFeedback(ui("Vergelyk jou antwoord met die memo en kies jou punt.", "Compare your answer with the memo and choose your mark."), true);
+  }
+  showMemoOnly(); saveState(); renderSidebar();
+}
+function setScore(score, rerender=true){
+  const c = currentCard(); const key = cardKey(c);
+  state.scores[key] = Math.max(0, Math.min(Number(score)||0, c.marks));
+  saveState(); renderSidebar();
+  if(rerender) showFeedback(`${ui("Gestoor", "Saved")}: ${state.scores[key]}/${c.marks}`, state.scores[key]===c.marks);
+}
+function showFeedback(msg, ok){
+  const box = document.getElementById("feedbackBox");
+  if(!box) return;
+  box.textContent = msg;
+  box.className = "feedback " + (ok ? "ok" : "no");
+  box.style.display = "block";
+}
+function clearCurrent(){
+  const c = currentCard(); const key = cardKey(c);
+  delete state.scores[key]; delete state.answers[key]; delete state.revealed[key];
+  saveState(); render();
+}
+function nextCard(){ const visible = getVisibleCards(); state.index = Math.min(visible.length-1, state.index+1); saveState(); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function prevCard(){ state.index = Math.max(0, state.index-1); saveState(); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function showResults(){
+  renderSidebar();
+  const sections = [...new Set(DATA.cards.map(c=>c.section))];
+  const result = document.getElementById("results");
+  const pct = Math.round((totalScore()/DATA.total)*100);
+  let recommendations = [];
+  sections.forEach(s => {
+    const st = sectionTotal(s), ss = sectionScore(s);
+    if(ss/st < .7) recommendations.push(s);
+  });
+  if(recommendations.length===0) recommendations.push("Hou aan oefen met oop vrae en spelling.");
+  result.innerHTML = `
+    <h2>Jou uitslag</h2>
+    <div class="scorebig">${totalScore()}/80 <span class="small-note">(${pct}%)</span></div>
+    <div class="result-grid">
+      ${sections.map(s=>`<div class="result-tile"><div>${s}</div><b>${sectionScore(s)}/${sectionTotal(s)}</b></div>`).join("")}
+    </div>
+    <h3>Revise next</h3>
+    <p>${recommendations.map(x=>`<span class="pill">${x}</span>`).join(" ")}</p>
+    <p class="small-note">Onthou: oop vrae hang van eerlike selfmerk af. Gebruik jou memo as leerinstrument, nie net as antwoordlys nie.</p>
+  `;
+  result.style.display = "block";
+  result.scrollIntoView({behavior:"smooth"});
+}
+function resetAll(){
+  if(confirm("Wil jy regtig alles uitvee en weer begin?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    state = {index:0,scores:{},answers:{},revealed:{},section:"Alle vrae",lang:state.lang||"af"};
+    render();
+  }
+}
+document.getElementById("startBtn").onclick = () => render();
+document.getElementById("resultBtn").onclick = () => showResults();
+document.getElementById("resetBtn").onclick = () => resetAll();
+loadState();
+state.lang = "af";
+render();
+</script>
+</body>
+</html>
